@@ -24,6 +24,15 @@ class M365EmailQueue(EmailQueue):
 
 		# Check if this email is marked for M365 sending
 		if getattr(self, 'm365_send', 0) == 1:
+			# NOTE: This branch never reaches core send(), so it applies core's own
+			# gates itself: muted email / suspended queue / already-sent rows are
+			# skipped, and on Frappe v16+ claim() takes the row atomically so two
+			# workers (scheduled flush and the instant-send job) cannot both send it.
+			if not self.can_send_now() and not kwargs.get("force_send"):
+				return
+			if hasattr(self, "claim") and not self.claim():
+				return
+
 			print(f"M365 Email: Sending '{self.name}' via M365 Graph API")
 
 			# Import here to avoid circular imports
