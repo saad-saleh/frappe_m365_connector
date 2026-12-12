@@ -13,12 +13,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.14'
       - name: Check out Frappe Framework
         uses: actions/checkout@v4
         with:
           repository: frappe/frappe
-          ref: version-15
+          ref: version-16
           path: framework
       - name: Install framework and connector dependencies
         run: pip install ./framework -e .
@@ -26,4 +26,4 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/mail-tests/sites" "$RUNNER_TEMP/mail-tests/logs"
           cd "$RUNNER_TEMP/mail-tests/sites"
-          python -m unittest -v m365email.m365email.test_provisioning m365email.m365email.test_queue_document_guard
+          python -m unittest -v m365email.m365email.test_provisioning m365email.m365email.test_queue_document_guard m365email.m365email.test_frappe_v16_compat
