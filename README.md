@@ -334,6 +334,24 @@ reverse for leavers. The engine is `m365email/m365email/entra.py`; it knows noth
   LicenseAssignment.Read.All, LicenseAssignment.ReadWrite.All, Group.Read.All, GroupMember.ReadWrite.All.
 - **Tests:** `cd sites && ../env/bin/python -m unittest m365email.m365email.test_entra m365email.m365email.test_welcome`
 
+## Frappe v16 / Frappe Cloud (outgoing only)
+
+This fork declares Frappe v16 support for Frappe Cloud and bench:
+
+```toml
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0,<17.0.0"
+```
+
+To **send only** through a Microsoft 365 **shared mailbox** using a mailbox-scoped
+Exchange RBAC for Applications grant (`Mail.Send` only, no SMTP AUTH, incoming
+sync disabled), follow
+[docs/FRAPPE_V16_OUTGOING_ONLY.md](docs/FRAPPE_V16_OUTGOING_ONLY.md). It covers
+Frappe Cloud installation, the exact Email Account settings, the permissions that
+are actually needed, and the known limitations. The broader permissions listed in
+`README_SETUP.md` and `SENDING_SETUP.md` are only needed for incoming sync and the
+other optional features.
+
 ## 🚀 Installation
 
 See [README_SETUP.md](README_SETUP.md) for detailed setup instructions.
